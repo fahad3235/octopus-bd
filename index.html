@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Octopus BD — অক্টোপাস</title>
+<meta name="description" content="Offline bilingual EN/বাংলা field guide to the octopuses of Bangladesh and the Bay of Bengal.">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1 id="title">Octopus BD <span>অক্টোপাস</span></h1>
+      <p id="subtitle">Three hearts, blue blood, eight thinking arms — the octopuses of Bangladesh &amp; the Bay of Bengal.</p>
+    </div>
+    <button id="langBtn" type="button">বাংলা</button>
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</header>
+<main>
+  <section id="tab-guide" class="tab"></section>
+
+  <section id="tab-species" class="tab" hidden>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name / scientific…">
+      <select id="evidence">
+        <option value="all">All evidence</option>
+        <option value="bd-study">Bangladesh study</option>
+        <option value="bd-range">Bangladesh in range</option>
+        <option value="reported">Reported (SE coast)</option>
+        <option value="regional">Regional neighbour</option>
+      </select>
+    </div>
+    <p class="hint" id="spHint"></p>
+    <div id="spList" class="grid"></div>
+    <p id="spEmpty" class="empty" hidden></p>
+  </section>
+
+  <section id="tab-identify" class="tab" hidden>
+    <p class="hint" id="idHint"></p>
+    <div id="featList" class="checks"></div>
+    <button id="idBtn" class="primary" type="button">Identify</button>
+    <div id="idOut" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-lab" class="tab" hidden>
+    <div class="grid">
+      <div class="card">
+        <h3 id="sqTitle">Squeeze Lab</h3>
+        <p class="hint" id="sqHint"></p>
+        <label><span id="beakLabel">Beak width (cm)</span><input id="beak" type="number" min="0.1" max="20" step="0.1" value="2"></label>
+        <label><span id="gapLabel">Gap width (cm)</span><input id="gap" type="number" min="0.1" max="500" step="0.5" value="5"></label>
+        <button id="sqBtn" class="primary" type="button">Check</button>
+        <div id="sqOut" class="out" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3 id="neTitle">Neuron Split</h3>
+        <p class="hint" id="neHint"></p>
+        <label><span id="neLabel">Total neurons (millions)</span><input id="neurons" type="number" min="1" max="5000" step="10" value="500"></label>
+        <button id="neBtn" class="primary" type="button">Split</button>
+        <div id="neOut" class="out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-log" class="tab" hidden>
+    <p class="hint" id="logHint"></p>
+    <div class="controls">
+      <input id="lDate" type="date">
+      <input id="lPlace" type="text" maxlength="80" placeholder="Place (e.g. Cox's Bazar landing)">
+      <select id="lSpecies"></select>
+      <input id="lCount" type="number" min="1" max="10000" value="1">
+      <button id="lAdd" class="primary" type="button">Add</button>
+    </div>
+    <p id="lMsg" class="msg" aria-live="polite"></p>
+    <p id="lStats" class="hint"></p>
+    <div id="lList"></div>
+    <div class="controls">
+      <button id="lExport" type="button">Export JSON</button>
+      <label class="fileBtn"><span id="importLabel">Import JSON</span><input id="lImport" type="file" accept="application/json" hidden></label>
+      <input id="lEraseText" type="text" placeholder="Type DELETE">
+      <button id="lErase" type="button">Erase all</button>
+    </div>
+  </section>
+
+  <section id="tab-quiz" class="tab" hidden>
+    <div id="quizList"></div>
+    <button id="qBtn" class="primary" type="button">Check answers</button>
+    <div id="qOut" class="out" aria-live="polite"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body></html>
